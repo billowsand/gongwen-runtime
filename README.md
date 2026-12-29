@@ -23,6 +23,11 @@ fonts/GWKai.ttf                 # 公文楷体（方正楷体_GBK + 楷体_GB231
 fonts/FZHei.ttf                 # 黑体
 fonts/FZShuSong.ttf             # 书宋（兜底）
 fonts/XiaoBiaoSong.ttf          # 小标宋（标题）
+fonts/GWEnclosedFangSong.ttf     # 扩展圈号 11–99 / 括号数字 21–99 子集（仿宋，DOCX 嵌入）
+fonts/GWEnclosedKai.ttf          # 同上（楷体）
+fonts/GWEnclosedHei.ttf          # 同上（黑体）
+fonts/GWEnclosedSong.ttf         # 同上（书宋）
+fonts/GWEnclosedXiaoBiaoSong.ttf # 同上（小标宋）
 fonts/GWSimSunLatin.ttf         # 宋体字面的拉丁子集（页码数字）
 fonts/JetBrainsMono-Regular.ttf # 研究报告代码
 fonts/texgyretermes-*.otf       # 研究报告的西文与数字（四支）
@@ -30,8 +35,10 @@ licenses/…                      # 字体与组件授权文本
 SHA256SUMS.txt                  # 与压缩包内容逐行一致，打包脚本据此校验
 ```
 
-- 应用侧的 `RUNTIME_RELEASE_TAG`（`.github/workflows/release.yml`）指向本仓库的 tag，
+- 应用侧的 `RUNTIME_RELEASE_TAG`（`.github/workflows/ci.yml` 与 `release.yml`）指向本仓库的 tag，
   **只在资产真的变了时**才改；它与应用版本号无关。
+- v0.8.3 起，五支中文字体补齐圈号 11–99（方案 C）与单字符括号数字 21–99，并新增
+  五支 `GWEnclosed*.ttf` 极小子集供应用导出 DOCX 时嵌入（扩展编号字形与预览/PDF 一致）。
 - `SHA256SUMS.txt` 是唯一权威清单：只列在清单里的文件才会进包，忘了登记，装完就缺文件。
 - 公文仿宋 / 公文楷体的合成依据见应用仓库 `scripts/rename-merged-fonts.py`：汉字取方正
   GBK 系列，非汉字取 GB2312 字库，名字表改成 `GW FangSong` / `GW Kai`，不与本机安装的
